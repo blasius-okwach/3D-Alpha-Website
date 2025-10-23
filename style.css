@@ -48,8 +48,6 @@ header {
   justify-content: space-between;
   align-items: center;
   padding: 1rem 5rem;
-
-  z-index: 999;
 }
 
 header h1 {
@@ -65,11 +63,14 @@ nav {
   margin: -5%;
 }
 
-nav a {
+nav a:link {
+  text-decoration: none;
   font-size: 1rem;
   letter-spacing: 0.1rem;
   transition: color 0.2s ease;
   color: inherit;
+
+  z-index: 999;
 }
 
 nav a:hover {
@@ -86,10 +87,58 @@ nav a:hover {
   font-weight: 500;
   transition: background-color 0.2s ease;
   cursor: pointer;
+
+  z-index: 999;
 }
 
 .btn-sign:hover {
   background-color: white;
+}
+
+/* HAMBURGER MENU */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  z-index: 1000;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background-color: #e7e7e7;
+  margin: 3px 0;
+  transition: 0.3s;
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: rotate(-45deg) translate(-5px, 6px);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: rotate(45deg) translate(-5px, -6px);
+}
+
+#nav-menu.mobile {
+  display: flex;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: black;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 0;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+#nav-menu.mobile a {
+  margin: 0.5rem 0;
 }
 
 /* MAIN */
@@ -209,8 +258,64 @@ main {
 .robot-3d {
   position: absolute;
   top: 0;
-  right: -20%;
+  right: -30%;
   overflow: hidden;
+}
+
+/* LARGE SCREENS RESPONSIVE */
+@media (min-width: 1400px) {
+  header {
+    padding: 1rem 10rem;
+  }
+
+  .content {
+    max-width: 50rem;
+    margin-left: 15%;
+  }
+
+  .content h1 {
+    font-size: 5rem;
+  }
+
+  .description {
+    font-size: 1.4rem;
+    max-width: 40rem;
+  }
+
+  .robot-3d {
+    right: -30%;
+    scale: 1.2;
+  }
+}
+
+/* SMALL TABLET RESPONSIVE */
+@media (max-width: 1024px) {
+  header {
+    padding: 1rem 2rem;
+  }
+
+  nav {
+    gap: 2rem;
+  }
+
+  .content {
+    margin-left: 8%;
+    max-width: 35rem;
+  }
+
+  .content h1 {
+    font-size: 3.5rem;
+  }
+
+  .description {
+    font-size: 1.1rem;
+    max-width: 32rem;
+  }
+
+  .robot-3d {
+    scale: 0.9;
+    right: 0%;
+  }
 }
 
 /* TABLET RESPONSIVE */
@@ -226,7 +331,7 @@ main {
   .robot-3d {
     scale: 1;
     top: -20%;
-    right: 2%;
+    right: -30%;
   }
 }
 
@@ -234,10 +339,15 @@ main {
 @media (max-width: 768px) {
   header {
     padding: 1rem 0.1rem;
+    position: relative;
   }
 
   nav {
     display: none;
+  }
+
+  .hamburger {
+    display: flex;
   }
 
   header h1 {
@@ -278,5 +388,59 @@ main {
   .btn-sign-main {
     font-size: 0.8rem;
     padding: 0.8rem 2rem;
+  }
+}
+
+/* SMALL MOBILE RESPONSIVE */
+@media (max-width: 480px) {
+  header {
+    padding: 1rem 0.5rem;
+  }
+
+  header h1 {
+    font-size: 1.8rem;
+  }
+
+  .btn-sign {
+    padding: 0.5rem 1.2rem;
+    font-size: 0.9rem;
+  }
+
+  .content {
+    margin-top: 30rem;
+    max-width: 25rem;
+    margin-left: 5%;
+  }
+
+  .robot-3d {
+    scale: 0.6;
+    right: 5%;
+  }
+
+  .tag-box {
+    width: 10rem;
+  }
+
+  .content h1 {
+    font-size: 2rem;
+  }
+
+  .description {
+    font-size: 0.9rem;
+  }
+
+  .buttons {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .btn-get-started {
+    font-size: 0.7rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .btn-sign-main {
+    font-size: 0.7rem;
+    padding: 0.6rem 1.5rem;
   }
 }

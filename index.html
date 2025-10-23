@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
   </head>
   <body>
     <img
@@ -15,38 +16,102 @@
     <div class="layer-blur"></div>
     <div class="container">
       <header>
-        <h1 class="logo">ALPHA</h1>
-        <nav>
-          <a href="#">COMPANY</a>
-          <a href="#">FEATURES</a>
-          <a href="#">RESOURCES</a>
-          <a href="#">ABOUT</a>
+        <h1 data-aos="fade-down" data-aos-duration="1500" class="logo">
+          ALPHA
+        </h1>
+        <nav id="nav-menu">
+          <a data-aos="fade-down" data-aos-duration="1500" href="#">COMPANY</a>
+          <a data-aos="fade-down" data-aos-duration="2000" href="#">FEATURES</a>
+          <a data-aos="fade-down" data-aos-duration="2500" href="#"
+            >RESOURCES</a
+          >
+          <a data-aos="fade-down" data-aos-duration="3000" href="#">ABOUT</a>
         </nav>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
 
-        <button class="btn-sign">SING UP</button>
+        <button data-aos="fade-down" data-aos-duration="1500" class="btn-sign">
+          SIGN UP
+        </button>
       </header>
       <main>
         <div class="content">
-          <div class="tag-box">
+          <div
+            data-aos="fade-zoom-in"
+            data-aos-easing="ease-in-back"
+            data-aos-delay="300"
+            data-aos-offset="0"
+            data-aos-duration="1500"
+            class="tag-box"
+          >
             <div class="tag">INTRODUCING</div>
           </div>
-          <h1>CLOUD PLAYGROUND <br />FOR DEVELOPERS</h1>
+          <h1
+            data-aos="fade-zoom-in"
+            data-aos-easing="ease-in-back"
+            data-aos-delay="300"
+            data-aos-offset="0"
+            data-aos-duration="2000"
+          >
+            CLOUD PLAYGROUND <br />FOR DEVELOPERS
+          </h1>
 
-          <p class="description">
+          <p
+            data-aos="fade-zoom-in"
+            data-aos-easing="ease-in-back"
+            data-aos-delay="300"
+            data-aos-offset="0"
+            data-aos-duration="1500"
+            class="description"
+          >
             The undifferentiated heavy lifting of infrastructure—servers,
             networking, databases, and scaling logic—so you can focus
             exclusively on the differentiated magic of your application logic
             and user experience.
           </p>
 
-          <div class="buttons">
+          <div
+            data-aos="fade-zoom-in"
+            data-aos-easing="ease-in-back"
+            data-aos-delay="300"
+            data-aos-offset="0"
+            data-aos-duration="3000"
+            class="buttons"
+          >
             <a href="#" class="btn-get-started">Documentation &gt;</a>
             <a href="#" class="btn-sign-main">Get Started &gt;</a>
           </div>
         </div>
       </main>
     </div>
-    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.10.85/build/spline-viewer.js"></script>
-    <spline-viewer class="robot-3d" url="https://prod.spline.design/52o4XKNn8eJcyBWV/scene.splinecode"></spline-viewer>
+    <script
+      type="module"
+      src="https://unpkg.com/@splinetool/viewer@1.10.85/build/spline-viewer.js"
+    ></script>
+    <spline-viewer
+      data-aos="fade-zoom-in"
+      data-aos-easing="ease-in-back"
+      data-aos-delay="300"
+      data-aos-offset="0"
+      data-aos-duration="3000"
+      class="robot-3d"
+      url="https://prod.spline.design/52o4XKNn8eJcyBWV/scene.splinecode"
+    ></spline-viewer>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+      AOS.init();
+
+      // Hamburger menu toggle
+      const hamburger = document.getElementById("hamburger");
+      const navMenu = document.getElementById("nav-menu");
+
+      hamburger.addEventListener("click", () => {
+        hamburger.classList.toggle("active");
+        navMenu.classList.toggle("mobile");
+      });
+    </script>
   </body>
 </html>
